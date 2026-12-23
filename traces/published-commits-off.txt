@@ -1,0 +1,8 @@
+02:14:40.960 SEND tag=1520 opacity=0.000
+02:14:41.017 SEND tag=1520 opacity=0.041
+02:14:41.023 SEND tag=1520 opacity=0.079
+02:14:41.077 SEND tag=1520 opacity=0.267
+02:14:41.124 SEND tag=1520 opacity=0.562
+02:14:41.342 END tag=1520
+02:14:41.346 SEND tag=1520 opacity=1.000
+02:14:41.347 CLEANUP tag=1520 uiThread=1 waitingFrameOpacity=-1.000

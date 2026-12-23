@@ -1,0 +1,13 @@
+02:16:45.824 SEND tag=2692 opacity=0.000
+02:16:45.838 SEND tag=2692 opacity=0.002
+02:16:45.856 SEND tag=2692 opacity=0.016
+02:16:45.873 SEND tag=2692 opacity=0.042
+02:16:45.889 SEND tag=2692 opacity=0.081
+02:16:45.909 SEND tag=2692 opacity=0.131
+02:16:45.923 SEND tag=2692 opacity=0.195
+02:16:45.942 SEND tag=2692 opacity=0.270
+02:16:45.959 SEND tag=2692 opacity=0.358
+02:16:45.973 SEND tag=2692 opacity=0.458
+02:16:46.231 END tag=2692
+02:16:46.236 SEND tag=2692 opacity=1.000
+02:16:46.236 CLEANUP tag=2692 uiThread=1 waitingFrameOpacity=-1.000

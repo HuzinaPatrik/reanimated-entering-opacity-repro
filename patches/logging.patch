@@ -1,0 +1,55 @@
+diff --git a/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp b/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp
+--- a/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp
+@@ -13,6 +13,8 @@
+ #include <reanimated/Compat/ReactNativeFeatureFlagsCompat.h>
+ #endif // ANDROID
+ 
++#include <android/log.h>
++#define RLOG(...) __android_log_print(ANDROID_LOG_INFO, "REA", __VA_ARGS__)
+ #include <algorithm>
+ #include <memory>
+ #include <optional>
+@@ -1080,6 +1082,7 @@
+     return {};
+   }
+ 
++  RLOG("END tag=%d", tag);
+   completedAnimations_.insert_or_assign(
+       tag, CompletedLayoutAnimation{.animation = layoutAnimationIt->second, .shouldRemove = shouldRemove});
+   layoutAnimations_.erase(layoutAnimationIt);
+@@ -1358,6 +1361,7 @@
+ 
+     auto &layoutAnimation = layoutAnimationIt != layoutAnimations_.end() ? layoutAnimationIt->second
+                                                                          : completedAnimationIt->second.animation;
++    RLOG("SEND tag=%d opacity=%.3f", tag, ((updateValues).style.isObject() && (updateValues).style.count("opacity") && (updateValues).style["opacity"].isNumber() ? (updateValues).style["opacity"].asDouble() : -1.0));
+     mutations.push_back(frameUpdate(
+         layoutAnimation,
+         updateValues,
+diff --git a/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxyCommon.cpp b/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxyCommon.cpp
+--- a/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxyCommon.cpp
++++ b/node_modules/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxyCommon.cpp
+@@ -12,6 +12,8 @@
+ #include <reanimated/LayoutAnimations/SharedTransitionGeometry.h>
+ #include <reanimated/LayoutAnimations/SharedTransitionValuesFactory.h>
+ 
++#include <android/log.h>
++#define RLOG(...) __android_log_print(ANDROID_LOG_INFO, "REA", __VA_ARGS__)
+ #include <algorithm>
+ #include <array>
+ #include <cctype>
+@@ -1069,6 +1071,14 @@
+          finalView.layoutMetrics != animation.currentView.layoutMetrics)) {
+       mutations.push_back(ShadowViewMutation::UpdateMutation(animation.currentView, finalView, animation.parentTag));
+     }
++    {
++      const auto waiting = updateMap_.find(tag);
++      RLOG(
++          "CLEANUP tag=%d uiThread=%d waitingFrameOpacity=%.3f",
++          tag,
++          (int)worklets::isOnUIThread(uiScheduler_),
++          waiting == updateMap_.end() ? -1.0 : ((waiting->second).style.isObject() && (waiting->second).style.count("opacity") && (waiting->second).style["opacity"].isNumber() ? (waiting->second).style["opacity"].asDouble() : -1.0));
++    }
+     updateMap_.erase(tag);
+     it = completedAnimations_.erase(it);
+   }
