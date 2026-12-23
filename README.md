@@ -107,7 +107,7 @@ adb logcat -v time -s REA           # the lines of logging.patch
 npm install --save-exact react-native-reanimated@4.9.0-nightly-20261222-ec656a989 react-native-worklets@0.16.0-nightly-20261222-ec656a989
 ```
 
-`expo-modules-core` 58.2.4 does not build with this `react-native-worklets`: it does not define `WORKLETS_STABLE_API_TARGET`. This app does not need that link, so for the test it was turned off in `node_modules/expo/node_modules/expo-modules-core/android/build.gradle`:
+`expo-modules-core` 58.2.4 does not build with this `react-native-worklets`: it does not define `WORKLETS_STABLE_API_TARGET`. This app does not need that link, so for the test it was turned off in the module's `android/build.gradle` (`npm ls expo-modules-core -p` prints where npm put the module):
 
 ```diff
 -def enableWorkletsIntegration = !isTests
